@@ -3,7 +3,15 @@ export const SITE_CONFIG = {
   shortName: 'Hayat',
   title: 'Full-Stack Web Developer',
   tagline:
-    'Building scalable web applications and intelligent software solutions — from full-stack development to AI, ML, and robotics.',
+    'Full-stack software engineer building practical web, mobile, IoT, and AI-powered products with React, Node.js, and Python.',
+  availability: 'Open to remote opportunities worldwide',
+  timezone: 'UTC+4:30',
+  targetRoles: [
+    'Full-Stack Software Engineer',
+    'React / Node.js Developer',
+    'Frontend Engineer',
+    'AI / ML Software Developer',
+  ],
   email: 'nabiullahhayat.786@gmail.com',
   phone: '0707014021',
   phoneDisplay: '+93 70 701 4021',

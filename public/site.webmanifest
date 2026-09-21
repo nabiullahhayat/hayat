@@ -1,0 +1,17 @@
+{
+  "name": "Nabiullah Hayat — Software Engineer",
+  "short_name": "Hayat.dev",
+  "description": "Full-stack software engineering portfolio of Nabiullah Hayat.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07070d",
+  "theme_color": "#07070d",
+  "icons": [
+    {
+      "src": "/nh.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

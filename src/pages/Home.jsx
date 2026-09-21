@@ -45,7 +45,7 @@ function Home() {
                 className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-1.5 text-sm text-cyan-300"
               >
                 <Sparkles className="h-4 w-4" />
-                Available for new opportunities
+                {SITE_CONFIG.availability}
               </motion.div>
 
               <motion.p
@@ -111,6 +111,13 @@ function Home() {
                   </div>
                 ))}
               </motion.div>
+
+              <motion.p
+                variants={itemVariants}
+                className="mt-5 text-sm text-slate-500"
+              >
+                {SITE_CONFIG.location} · {SITE_CONFIG.timezone} · Remote-ready
+              </motion.p>
             </div>
 
             <motion.div
@@ -164,6 +171,35 @@ function Home() {
         </section>
 
         <AnimatedSection className="mt-8 sm:mt-12">
+          <div className="rounded-3xl border border-emerald-400/15 bg-emerald-400/[0.04] p-6 sm:p-8">
+            <div className="grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
+              <div>
+                <p className="text-sm font-medium uppercase tracking-wider text-emerald-400">
+                  Remote opportunities
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                  Ready to contribute globally
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+                  Open to full-time remote software engineering roles and
+                  distributed teams worldwide.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                {SITE_CONFIG.targetRoles.map((role) => (
+                  <span
+                    key={role}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-300"
+                  >
+                    {role}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </AnimatedSection>
+
+        <AnimatedSection className="mt-8 sm:mt-12">
           <div className="rounded-3xl border border-white/8 bg-white/[0.02] p-6 sm:p-8 lg:p-10">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -209,7 +245,7 @@ function Home() {
                 <TextReveal text="Proficiency radar" delay={0.1} />
               </h3>
               <p className="mt-2 text-sm text-slate-400">
-                My expertise across development domains
+                Self-assessed overview across development domains
               </p>
               <div className="mt-4">
                 <SkillsRadarChart />
@@ -224,7 +260,7 @@ function Home() {
                 <TextReveal text="Technology proficiency" delay={0.1} />
               </h3>
               <p className="mt-2 text-sm text-slate-400">
-                Core technologies I use most
+                Self-assessed familiarity with core technologies
               </p>
               <div className="mt-4">
                 <SkillsBarChart />

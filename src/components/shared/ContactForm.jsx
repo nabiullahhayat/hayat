@@ -123,7 +123,7 @@ function ContactForm() {
             required
             value={form.name}
             onChange={handleChange}
-            placeholder="John Doe"
+            placeholder="Your name"
             className={inputClass}
           />
         </div>
@@ -139,7 +139,7 @@ function ContactForm() {
             required
             value={form.email}
             onChange={handleChange}
-            placeholder="john@example.com"
+            placeholder="ahmad@example.com"
             className={inputClass}
           />
         </div>

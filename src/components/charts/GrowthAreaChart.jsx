@@ -10,11 +10,16 @@ import {
 } from 'recharts'
 import { CHART_COLORS, CHART_DATA } from '../../constants/charts'
 import ChartTooltip from './ChartTooltip'
+import LiveChartFrame from './LiveChartFrame'
 
 function GrowthAreaChart() {
   return (
-    <ResponsiveContainer width="100%" height={300}>
-      <AreaChart data={CHART_DATA.careerGrowth} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+    <LiveChartFrame label="timeline active">
+      <ResponsiveContainer width="100%" height={300}>
+        <AreaChart
+          data={CHART_DATA.careerGrowth}
+          margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+        >
         <defs>
           <linearGradient id="webGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="5%" stopColor={CHART_COLORS.cyan} stopOpacity={0.35} />
@@ -86,8 +91,9 @@ function GrowthAreaChart() {
           strokeWidth={2}
           animationDuration={1400}
         />
-      </AreaChart>
-    </ResponsiveContainer>
+        </AreaChart>
+      </ResponsiveContainer>
+    </LiveChartFrame>
   )
 }
 

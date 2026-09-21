@@ -8,28 +8,29 @@ function TypewriterText({ words, className = '', speed = 70, pause = 2200 }) {
 
   useEffect(() => {
     const currentWord = words[wordIndex]
+    let delay = isDeleting ? speed / 2 : speed
+    let action
 
     if (!isDeleting && displayed === currentWord) {
-      const pauseTimer = setTimeout(() => setIsDeleting(true), pause)
-      return () => clearTimeout(pauseTimer)
+      delay = pause
+      action = () => setIsDeleting(true)
+    } else if (isDeleting && displayed === '') {
+      delay = 0
+      action = () => {
+        setIsDeleting(false)
+        setWordIndex((prev) => (prev + 1) % words.length)
+      }
+    } else {
+      action = () => {
+        setDisplayed(
+          isDeleting
+            ? currentWord.slice(0, displayed.length - 1)
+            : currentWord.slice(0, displayed.length + 1),
+        )
+      }
     }
 
-    if (isDeleting && displayed === '') {
-      setIsDeleting(false)
-      setWordIndex((prev) => (prev + 1) % words.length)
-      return undefined
-    }
-
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          setDisplayed(currentWord.slice(0, displayed.length + 1))
-        } else {
-          setDisplayed(currentWord.slice(0, displayed.length - 1))
-        }
-      },
-      isDeleting ? speed / 2 : speed,
-    )
+    const timeout = setTimeout(action, delay)
 
     return () => clearTimeout(timeout)
   }, [displayed, isDeleting, wordIndex, words, speed, pause])

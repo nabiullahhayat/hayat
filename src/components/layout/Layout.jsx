@@ -5,7 +5,7 @@ import Footer from './Footer'
 import ToastProvider from '../ui/ToastProvider'
 import ScrollProgress from '../ui/ScrollProgress'
 import ScrollToTop from '../ui/ScrollToTop'
-import ContentProtection from '../security/ContentProtection'
+import PageMeta from '../ui/PageMeta'
 
 const pageVariants = {
   initial: { opacity: 0, y: 24, filter: 'blur(6px)' },
@@ -28,6 +28,10 @@ function Layout() {
 
   return (
     <div className="mesh-bg grid-bg relative flex min-h-svh flex-col overflow-x-hidden">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <PageMeta />
       <ScrollProgress />
 
       <div
@@ -63,7 +67,6 @@ function Layout() {
       </div>
 
       <ToastProvider />
-      <ContentProtection />
       <Navbar />
       <ScrollToTop />
 
@@ -74,6 +77,8 @@ function Layout() {
           initial="initial"
           animate="animate"
           exit="exit"
+          id="main-content"
+          tabIndex="-1"
           className="relative z-10 flex-1 pt-24 sm:pt-28"
         >
           <Outlet />
