@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { ABOUT_CONTENT } from '../constants/about'
 import { SITE_CONFIG } from '../constants/site'
@@ -9,7 +10,10 @@ import AnimatedSection from '../components/ui/AnimatedSection'
 import SectionHeading from '../components/ui/SectionHeading'
 import AnimatedCounter from '../components/ui/AnimatedCounter'
 import TextReveal from '../components/ui/TextReveal'
-import { TechPieChart, SkillsBarChart } from '../components/charts'
+import WhenVisible from '../components/ui/WhenVisible'
+
+const TechPieChart = lazy(() => import('../components/charts/TechPieChart'))
+const SkillsBarChart = lazy(() => import('../components/charts/SkillsBarChart'))
 import { ArrowRight, Download } from '../components/ui/Icons'
 
 const skillCategories = [
@@ -93,6 +97,7 @@ function About() {
                 <img
                   src={SITE_CONFIG.image}
                   alt={SITE_CONFIG.name}
+                  decoding="async"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
@@ -167,7 +172,11 @@ function About() {
               <h3 className="text-lg font-semibold text-white">
                 <TextReveal text="Tech stack distribution" delay={0.05} />
               </h3>
-              <TechPieChart />
+              <WhenVisible>
+                <Suspense fallback={<div className="h-72" />}>
+                  <TechPieChart />
+                </Suspense>
+              </WhenVisible>
               <div className="mt-2 flex flex-wrap justify-center gap-3">
                 {CHART_DATA.techDistribution.map((item) => (
                   <span key={item.name} className="flex items-center gap-1.5 text-xs text-slate-400">
@@ -184,7 +193,11 @@ function About() {
               <h3 className="text-lg font-semibold text-white">
                 <TextReveal text="Top skill proficiency" delay={0.05} />
               </h3>
-              <SkillsBarChart />
+              <WhenVisible>
+                <Suspense fallback={<div className="h-72" />}>
+                  <SkillsBarChart />
+                </Suspense>
+              </WhenVisible>
             </div>
           </div>
         </AnimatedSection>
@@ -309,8 +322,6 @@ function About() {
         {/* CTA */}
         <AnimatedSection>
           <div className="relative overflow-hidden rounded-3xl border border-white/8 bg-gradient-to-br from-cyan-500/10 via-violet-500/10 to-emerald-500/5 p-8 text-center sm:p-10 lg:p-12">
-            <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-violet-400/10 blur-3xl" />
-            <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl" />
             <div className="relative">
               <h3 className="text-2xl font-bold text-white sm:text-3xl">
                 Let&apos;s work together

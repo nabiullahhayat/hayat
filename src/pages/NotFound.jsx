@@ -13,48 +13,9 @@ const quickLinks = [
   { label: 'Contact', path: ROUTES.CONTACT },
 ]
 
-const floatingVariants = {
-  animate: (i) => ({
-    y: [0, -12, 0],
-    opacity: [0.4, 0.8, 0.4],
-    transition: {
-      duration: 3 + i * 0.5,
-      repeat: Infinity,
-      ease: 'easeInOut',
-      delay: i * 0.3,
-    },
-  }),
-}
-
 function NotFound() {
   return (
     <div className="relative flex min-h-[calc(100svh-8rem)] items-center overflow-hidden py-16 sm:py-20">
-      {/* Background elements */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <motion.div
-          animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.25, 0.15] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/20 blur-3xl sm:h-96 sm:w-96"
-        />
-        <motion.div
-          animate={{ scale: [1.1, 1, 1.1], opacity: [0.1, 0.2, 0.1] }}
-          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute right-0 top-0 h-72 w-72 rounded-full bg-violet-500/15 blur-3xl"
-        />
-        {[...Array(6)].map((_, i) => (
-          <motion.span
-            key={i}
-            custom={i}
-            variants={floatingVariants}
-            animate="animate"
-            className="absolute h-1.5 w-1.5 rounded-full bg-cyan-400/60"
-            style={{
-              left: `${15 + i * 14}%`,
-              top: `${20 + (i % 3) * 22}%`,
-            }}
-          />
-        ))}
-      </div>
 
       <Container className="relative z-10">
         <div className="mx-auto max-w-2xl text-center">
@@ -65,19 +26,9 @@ function NotFound() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <motion.h1
-              className="text-[7rem] font-black leading-none tracking-tighter sm:text-[9rem] md:text-[11rem]"
-              animate={{
-                textShadow: [
-                  '0 0 40px rgba(34,211,238,0.3)',
-                  '0 0 80px rgba(167,139,250,0.4)',
-                  '0 0 40px rgba(34,211,238,0.3)',
-                ],
-              }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            <h1 className="text-[7rem] font-black leading-none tracking-tighter sm:text-[9rem] md:text-[11rem]">
               <span className="gradient-text">404</span>
-            </motion.h1>
+            </h1>
 
             <motion.div
               initial={{ width: 0 }}
@@ -128,13 +79,10 @@ function NotFound() {
             <p className="mt-1 text-red-400">
               Error 404: Resource not found
             </p>
-            <motion.p
-              animate={{ opacity: [1, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, repeatType: 'reverse' }}
-              className="mt-2 text-cyan-300"
-            >
-              <span className="text-slate-500">$</span> redirect --home<span className="ml-0.5">▊</span>
-            </motion.p>
+            <p className="mt-2 text-cyan-300">
+              <span className="text-slate-500">$</span> redirect --home
+              <span className="chart-live-dot ml-0.5 inline-block">▊</span>
+            </p>
           </motion.div>
 
           {/* Actions */}

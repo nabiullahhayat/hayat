@@ -34,6 +34,7 @@ function CertificateCard({ certificate, index }) {
               alt={certificate.title}
               className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-surface/90 via-transparent to-transparent" />
             <span
@@ -96,6 +97,7 @@ function CertificateCard({ certificate, index }) {
         <img
           src={certificate.image}
           alt={certificate.title}
+          decoding="async"
           className="w-full rounded-2xl border border-white/10 object-contain"
         />
         <p className="mt-4 text-sm leading-relaxed text-slate-400">

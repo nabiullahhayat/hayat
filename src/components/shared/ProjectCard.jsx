@@ -32,6 +32,7 @@ function ProjectCard({ project, index }) {
               alt={project.name}
               className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-surface/90 via-transparent to-transparent" />
             <div className="absolute left-4 top-4 flex flex-wrap gap-2">
@@ -92,6 +93,7 @@ function ProjectCard({ project, index }) {
         <img
           src={project.image}
           alt={project.name}
+          decoding="async"
           className="w-full rounded-2xl border border-white/10 object-contain"
         />
         <p className="mt-4 text-sm leading-relaxed text-slate-400">

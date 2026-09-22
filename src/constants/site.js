@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
   phoneDisplay: '+93 70 701 4021',
   whatsapp: 'https://wa.me/93707014021',
   location: 'Kandahar, Afghanistan',
-  image: '/hayat.png',
+  image: '/hayat.jpg',
   icon: '/nh.png',
   resume: '/nabiullah.pdf',
   social: {

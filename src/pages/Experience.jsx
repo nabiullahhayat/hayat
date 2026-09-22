@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { EXPERIENCE_CONTENT } from '../constants/experience'
 import { ROUTES } from '../constants/routes'
@@ -7,7 +8,9 @@ import AnimatedCounter from '../components/ui/AnimatedCounter'
 import TextReveal from '../components/ui/TextReveal'
 import Button from '../components/ui/Button'
 import ExperienceTimeline from '../components/shared/ExperienceTimeline'
-import { GrowthAreaChart } from '../components/charts'
+import WhenVisible from '../components/ui/WhenVisible'
+
+const GrowthAreaChart = lazy(() => import('../components/charts/GrowthAreaChart'))
 import { ArrowRight } from '../components/ui/Icons'
 
 function Experience() {
@@ -73,9 +76,11 @@ function Experience() {
               How my expertise evolved from 2023 to 2026 across web, backend,
               mobile, and IoT.
             </p>
-            <div className="mt-6">
-              <GrowthAreaChart />
-            </div>
+            <WhenVisible className="mt-6">
+              <Suspense fallback={<div className="h-72" />}>
+                <GrowthAreaChart />
+              </Suspense>
+            </WhenVisible>
           </div>
         </AnimatedSection>
 

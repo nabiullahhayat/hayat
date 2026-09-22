@@ -11,7 +11,7 @@ export const AWARDS_CONTENT = {
       location: 'Kandahar, Afghanistan',
       description:
         "Successfully completed a Bachelor's degree at Saba University, marking the completion of my university studies in 2026.",
-      image: '/saba.png',
+      image: '/saba.jpg',
       badge: 'Graduation',
       category: 'Academic',
     },
@@ -23,7 +23,7 @@ export const AWARDS_CONTENT = {
       location: 'Kandahar, Afghanistan',
       description:
         'Recognized as an Innovator Student at Kandahar University for demonstrating creativity, innovation, and active engagement in academic and technology-related activities.',
-      image: '/kdr.png',
+      image: '/kdr.jpg',
       badge: 'Recognition',
       category: 'Innovation',
     },
@@ -35,7 +35,7 @@ export const AWARDS_CONTENT = {
       location: 'Kandahar, Afghanistan',
       description:
         'Recognized for achieving first place in mathematics at Al-Hikmat Mathematics Academy, demonstrating outstanding mathematical performance and problem-solving skills.',
-      image: '/mat.png',
+      image: '/mat.jpg',
       badge: '1st Place',
       category: 'Competition',
     },
@@ -47,7 +47,7 @@ export const AWARDS_CONTENT = {
       location: 'Kandahar, Afghanistan',
       description:
         'Achieved first place in mathematics at Al-Hikmat Mathematics Academy, recognizing outstanding academic performance, mathematical ability, and problem-solving skills.',
-      image: '/med1.png',
+      image: '/med1.jpg',
       badge: '1st Place',
       category: 'Competition',
     },
@@ -59,7 +59,7 @@ export const AWARDS_CONTENT = {
       location: 'Kandahar, Afghanistan',
       description:
         'Achieved second place in Graphic Design at Sherzai Institute of I.T & English Language, recognizing creativity, design skills, and strong visual communication ability.',
-      image: '/med2.png',
+      image: '/med2.jpg',
       badge: '2nd Place',
       category: 'Competition',
     },

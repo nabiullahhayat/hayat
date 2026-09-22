@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 
 function TypewriterText({ words, className = '', speed = 70, pause = 2200 }) {
   const [wordIndex, setWordIndex] = useState(0)
@@ -38,10 +37,8 @@ function TypewriterText({ words, className = '', speed = 70, pause = 2200 }) {
   return (
     <span className={`inline-flex items-center ${className}`}>
       <span className="gradient-text">{displayed}</span>
-      <motion.span
-        animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.6, repeat: Infinity, repeatType: 'reverse' }}
-        className="ml-0.5 inline-block h-[1em] w-0.5 bg-cyan-400"
+      <span
+        className="chart-live-dot ml-0.5 inline-block h-[1em] w-0.5 bg-cyan-400"
         aria-hidden="true"
       />
     </span>

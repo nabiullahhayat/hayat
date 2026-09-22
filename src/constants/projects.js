@@ -223,7 +223,7 @@ export const PROJECTS_CONTENT = {
       featured: true,
       github:
         'https://github.com/nabiullahhayat/Journalism-and-Public-Relations-website',
-      image: '/jou.png',
+      image: '/jou.jpg',
       description:
         'A full-stack academic website and management system for a Journalism and Public Relations faculty. The platform includes a public university website and an admin dashboard for news, departments, courses, teachers, monographs, and other faculty information.',
       features: [
@@ -299,7 +299,7 @@ export const PROJECTS_CONTENT = {
       date: '2026',
       featured: false,
       github: 'https://github.com/nabiullahhayat/Tailor-management-system',
-      image: '/toi.png',
+      image: '/toi.jpg',
       description:
         'A full-stack tailoring management system for daily tailoring operations. It uses a modern React interface with a Node.js and Express backend currently being developed on SQLite for structured data management.',
       features: [

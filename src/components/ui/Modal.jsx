@@ -11,15 +11,13 @@ const overlayVariants = {
 const panelVariants = {
   hidden: {
     opacity: 0,
-    y: 40,
-    scale: 0.96,
-    filter: 'blur(12px)',
+    y: 24,
+    scale: 0.98,
   },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    filter: 'blur(0px)',
     transition: {
       type: 'spring',
       stiffness: 280,
@@ -29,9 +27,8 @@ const panelVariants = {
   },
   exit: {
     opacity: 0,
-    y: 20,
+    y: 12,
     scale: 0.98,
-    filter: 'blur(8px)',
     transition: { duration: 0.2, ease: [0.4, 0, 1, 1] },
   },
 }
@@ -78,7 +75,7 @@ function Modal({ isOpen, onClose, title, subtitle, label, children }) {
           <motion.button
             type="button"
             aria-label={`Close ${label || 'dialog'}`}
-            className="absolute inset-0 bg-black/70 backdrop-blur-xl"
+            className="absolute inset-0 bg-black/80"
             onClick={onClose}
           />
 
@@ -90,16 +87,12 @@ function Modal({ isOpen, onClose, title, subtitle, label, children }) {
             role="dialog"
             aria-modal="true"
             aria-label={label || title}
-            className="relative z-10 flex max-h-[calc(100svh-2rem)] w-full max-w-3xl min-h-0 flex-col overflow-hidden rounded-[1.75rem] border border-white/12 bg-surface-elevated/95 shadow-[0_24px_80px_rgba(0,0,0,0.55),0_0_80px_rgba(34,211,238,0.12)] backdrop-blur-xl sm:max-h-[calc(100svh-3rem)]"
+            className="relative z-10 flex max-h-[calc(100svh-2rem)] w-full max-w-3xl min-h-0 flex-col overflow-hidden rounded-[1.75rem] border border-white/12 bg-surface-elevated shadow-[0_24px_80px_rgba(0,0,0,0.55)] sm:max-h-[calc(100svh-3rem)]"
             onClick={(event) => event.stopPropagation()}
           >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-cyan-400/15 blur-3xl"
             />
 
             <div className="relative flex shrink-0 items-center justify-between border-b border-white/8 px-5 py-4">

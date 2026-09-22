@@ -89,8 +89,8 @@ body {
 
 .glass {
   background: rgba(15, 15, 24, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--color-border);
 }
 
@@ -123,6 +123,78 @@ body {
 :focus-visible {
   outline: 2px solid #22d3ee;
   outline-offset: 3px;
+}
+
+.portrait-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160%;
+  aspect-ratio: 1;
+  background: conic-gradient(#22d3ee, #a78bfa, #34d399, #22d3ee);
+  animation: portrait-spin 8s linear infinite;
+}
+
+.portrait-badge {
+  animation: portrait-badge 4.2s ease-in-out infinite;
+}
+
+.portrait-badge-alt {
+  animation-duration: 5s;
+  animation-direction: reverse;
+}
+
+@keyframes portrait-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes portrait-badge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.chart-activity-bar {
+  animation: chart-activity 1.8s ease-in-out infinite;
+}
+
+.chart-live-dot {
+  animation: chart-live 1.6s ease-in-out infinite;
+}
+
+@keyframes chart-activity {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes chart-live {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

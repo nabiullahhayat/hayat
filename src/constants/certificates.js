@@ -64,7 +64,7 @@ export const CERTIFICATES_CONTENT = {
         'AI Applications',
         'Professional Skills',
       ],
-      image: '/cer/aa.png',
+      image: '/cer/aa.jpg',
     },
     {
       id: 'deeplearning-ai-python',
@@ -83,7 +83,7 @@ export const CERTIFICATES_CONTENT = {
         'Programming Fundamentals',
         'AI Fundamentals',
       ],
-      image: '/cer/bb.png',
+      image: '/cer/bb.jpg',
     },
     {
       id: 'ibm-ai-essentials',

@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { lazy, Suspense } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Download, Sparkles } from '../components/ui/Icons'
 import { SITE_CONFIG } from '../constants/site'
 import { CHART_DATA } from '../constants/charts'
@@ -9,7 +10,10 @@ import AnimatedSection from '../components/ui/AnimatedSection'
 import AnimatedCounter from '../components/ui/AnimatedCounter'
 import TypewriterText from '../components/ui/TypewriterText'
 import TextReveal from '../components/ui/TextReveal'
-import { SkillsRadarChart, SkillsBarChart } from '../components/charts'
+import WhenVisible from '../components/ui/WhenVisible'
+
+const SkillsRadarChart = lazy(() => import('../components/charts/SkillsRadarChart'))
+const SkillsBarChart = lazy(() => import('../components/charts/SkillsBarChart'))
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -29,6 +33,8 @@ const itemVariants = {
 }
 
 function Home() {
+  const reduceMotion = useReducedMotion()
+
   return (
     <div className="pb-16 sm:pb-20 lg:pb-24">
       <Container>
@@ -120,53 +126,51 @@ function Home() {
               </motion.p>
             </div>
 
-            <motion.div
-              variants={itemVariants}
-              className="order-1 flex justify-center lg:order-2 lg:justify-end"
-            >
-              <div className="relative">
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-                  className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-cyan-400/30 via-violet-500/20 to-emerald-400/20 blur-sm sm:-inset-5"
-                />
+            <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+              <motion.div
+                inherit={false}
+                className="relative"
+                animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              >
+                <div className="relative p-[3px]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.15rem]"
+                  >
+                    <div className="portrait-ring" />
+                  </div>
 
-                <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-surface-card image-glow">
-                  <motion.img
-                    src={SITE_CONFIG.image}
-                    alt={SITE_CONFIG.name}
-                    className="aspect-[4/5] w-full max-w-[280px] object-cover object-top sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] xl:max-w-[420px]"
-                    initial={{ scale: 1.08, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  />
+                  <div className="relative overflow-hidden rounded-[2rem] bg-surface-card image-glow">
+                    <img
+                      src={SITE_CONFIG.image}
+                      alt={SITE_CONFIG.name}
+                      decoding="async"
+                      fetchPriority="high"
+                      className="aspect-[4/5] w-full max-w-[280px] object-cover object-top sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] xl:max-w-[420px]"
+                    />
+                  </div>
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.7, duration: 0.5 }}
-                  className="glass absolute -bottom-4 -left-2 rounded-2xl px-4 py-3 sm:-left-6"
-                >
+                <div className="portrait-badge glass absolute -bottom-4 -left-2 rounded-2xl px-4 py-3 sm:-left-6">
                   <p className="text-xs text-slate-400">Currently</p>
                   <p className="text-sm font-semibold text-white">
                     {SITE_CONFIG.title}
                   </p>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.85, duration: 0.5 }}
-                  className="glass absolute -right-2 top-8 rounded-2xl px-4 py-3 sm:-right-6"
-                >
+                <div className="portrait-badge portrait-badge-alt glass absolute -right-2 top-8 rounded-2xl px-4 py-3 sm:-right-6">
                   <p className="text-xs text-slate-400">Focus</p>
                   <p className="text-sm font-semibold text-cyan-300">
                     Full-Stack Dev
                   </p>
-                </motion.div>
-              </div>
-            </motion.div>
+                </div>
+              </motion.div>
+            </div>
           </motion.div>
         </section>
 
@@ -247,9 +251,11 @@ function Home() {
               <p className="mt-2 text-sm text-slate-400">
                 Self-assessed overview across development domains
               </p>
-              <div className="mt-4">
-                <SkillsRadarChart />
-              </div>
+              <WhenVisible className="mt-4">
+                <Suspense fallback={<div className="h-72" />}>
+                  <SkillsRadarChart />
+                </Suspense>
+              </WhenVisible>
             </div>
 
             <div className="rounded-3xl border border-white/8 bg-white/[0.02] p-6 sm:p-8">
@@ -262,16 +268,17 @@ function Home() {
               <p className="mt-2 text-sm text-slate-400">
                 Self-assessed familiarity with core technologies
               </p>
-              <div className="mt-4">
-                <SkillsBarChart />
-              </div>
+              <WhenVisible className="mt-4">
+                <Suspense fallback={<div className="h-72" />}>
+                  <SkillsBarChart />
+                </Suspense>
+              </WhenVisible>
             </div>
           </div>
         </AnimatedSection>
 
         <AnimatedSection delay={0.1} className="mt-8 sm:mt-10">
           <div className="relative overflow-hidden rounded-3xl border border-white/8 bg-gradient-to-br from-cyan-500/10 via-violet-500/10 to-emerald-500/5 p-8 sm:p-10 lg:p-12">
-            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl" />
             <div className="relative max-w-2xl">
               <h3 className="text-2xl font-bold text-white sm:text-3xl">
                 <TextReveal text="Let's build something exceptional together" />
